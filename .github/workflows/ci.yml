@@ -17,3 +17,10 @@ jobs:
         run: pip install -r app/requirements.txt
       - name: run tests
         run: pytest app/test.py
+      - name: SCA + secret scan(trivy filesystem)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs 
+          scan-ref: app/
+          severity: HIGH,CRITICAL
+          exit-code: 1
