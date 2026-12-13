@@ -1,0 +1,14 @@
+name: Environment Demo
+on: workflow_dispatch
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    env:
+      APP_REGION: us-east-1
+      GITHUB_TOKEN: ${{secrets.API_TOKEN}}
+    steps:
+      - name: show env variables 
+        run: echo "APP_REGION $APP_REGION"
+      - name: github secret 
+        run: echo "GITHUB_TOKEN $GITHUB_TOKEN"
+        
