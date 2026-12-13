@@ -14,6 +14,6 @@ jobs:
         with:
           python-version: 3.12
       - name: install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r app/requirements.txt
       - name: run tests
         run: pytest app/test.py
