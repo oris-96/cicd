@@ -4,8 +4,16 @@ on:
     branches: [ main ]
   pull_request:
 jobs:
-  test-python-ci:
+  build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@4
       - name: Set up Python
-        run: echo "Hello, world! pipeline running"
+        uses: actions/setup-python@5
+        with:
+          python-version: 3.12
+      - name: install dependencies
+        run: pip install -r requirements.txt
+      - name: run tests
+        run: pytest app/test.py
