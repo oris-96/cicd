@@ -1,0 +1,9 @@
+name: CI
+on: [push]
+
+jobs:
+  test-python-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        run: echo "Hello, world! pipeline running"
