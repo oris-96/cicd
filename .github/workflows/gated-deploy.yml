@@ -1,8 +1,9 @@
 name: gated deploy
 on: workflow_dispatch
 jobs:
-  runs-on: ubuntu-latest
-  environment: production
-  steps:
-    - name: Deploy
-      run: echo " deploying to production"
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy
+        run: echo " deploying to production"
